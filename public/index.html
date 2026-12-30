@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hi88 - Đăng ký / Đăng nhập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Roboto", Arial, Helvetica, sans-serif;
+      letter-spacing: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background-color: #363a3f;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .mobile-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #b8ecfb 0%, #d4f5fe 18%, #bcebfa 48%, #c3eefb 76%, #d5f5fe 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .stadium-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 185px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 42px 12px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 38px;
+      right: 14px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #169cc5;
+      background: transparent;
+      border: none;
+      outline: none;
+      z-index: 5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .main-logo {
+      display: flex;
+      justify-content: center;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .main-logo img {
+      height: 92px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      margin: 0 2px 12px;
+    }
+
+    .partner-swap-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .partner-right-fixed {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .partner-swap-logo {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      height: 48px;
+    }
+
+    .partner-slide-item {
+      display: none;
+    }
+
+    .partner-slide-item.active {
+      display: flex;
+    }
+
+    .partner-text {
+      flex-direction: column;
+      justify-content: center;
+      color: #0b1116;
+    }
+
+    .partner-text strong {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.18;
+      color: #050a0e;
+    }
+
+    .partner-text span {
+      display: block;
+      font-weight: 500;
+      font-size: 13.5px;
+      line-height: 1.24;
+      color: #111827;
+    }
+
+    .partner-right-fixed .divider {
+      width: 1.5px;
+      height: 40px;
+      background-color: #0ea5c9;
+      flex-shrink: 0;
+    }
+
+    .roma-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .maria-logo {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hi88-small {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .tabs {
+      position: relative;
+      display: flex;
+      background: #ffffff;
+      border-radius: 999px;
+      height: 44px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 148, 188, 0.14);
+      overflow: visible;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 1;
+      border: 1px solid transparent;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1ca7cc;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: none;
+    }
+
+    .tab-btn:focus,
+    .tab-btn:focus-visible {
+      outline: none;
+    }
+
+    .tab-btn.active {
+      z-index: 2;
+      background: linear-gradient(180deg, #2cb9dc 0%, #0ea7cc 55%, #059bc2 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 0 0 2px rgba(173, 232, 246, 0.52),
+        0 0 8px rgba(0, 178, 220, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42);
+    }
+
+    .forms-area {
+      min-height: 356px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-panel {
+      display: none;
+      flex-direction: column;
+    }
+
+    .form-panel.active {
+      display: flex;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    #login-form .field-group {
+      margin-bottom: 9px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #d9eff7;
+      border-radius: 999px;
+      height: 42px;
+      padding: 0 14px;
+      box-shadow: 0 2px 6px rgba(12, 138, 176, 0.11);
+    }
+
+    .input-wrap.captcha-wrap {
+      padding: 0 14px;
+    }
+
+    .input-wrap:focus-within {
+      border: 1.5px solid #111111;
+      box-shadow: 0 2px 8px rgba(12, 138, 176, 0.16);
+    }
+
+    .input-wrap.error {
+      border: 1.5px solid #d93025;
+      background: #fffafa;
+    }
+
+    .input-icon {
+      width: 26px;
+      height: 26px;
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2aa9cf;
+      flex-shrink: 0;
+    }
+
+    .input-wrap input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #111827;
+    }
+
+    input::-ms-reveal,
+    input::-ms-clear {
+      display: none !important;
+      width: 0;
+      height: 0;
+    }
+
+    input::-webkit-credentials-auto-fill-button,
+    input::-webkit-caps-lock-indicator,
+    input::-webkit-contacts-auto-fill-button,
+    input::-webkit-textfield-decoration-container {
+      visibility: hidden;
+      display: none !important;
+      pointer-events: none;
+    }
+
+    .input-wrap input::placeholder {
+      color: #7a838c;
+      font-size: 14.5px;
+      font-weight: 400;
+    }
+
+    .eye-btn {
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b0f14;
+      padding-left: 8px;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .eye-btn svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .phone-prefix {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 11px;
+      margin-right: 10px;
+      border-right: 1px solid #cbd5e1;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      flex-shrink: 0;
+    }
+
+    .vn-flag {
+      width: 20px;
+      height: 13px;
+      background: #da251d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1px;
+    }
+
+    .helper-text {
+      display: none;
+      font-size: 11.5px;
+      color: #4b5563;
+      font-style: italic;
+      margin: 4px 12px 2px;
+    }
+
+    .helper-text.show {
+      display: block;
+    }
+
+    .error-banner, .error-badge-right {
+      display: none;
+      background: #8f0000;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin: 0 4px 4px;
+    }
+
+    .error-badge-right {
+      width: fit-content;
+      margin-left: auto;
+    }
+
+    .error-banner.show, .error-badge-right.show {
+      display: block;
+    }
+
+    .pwd-strength {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #d93025;
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .pwd-strength.show {
+      display: inline-flex;
+    }
+
+    .pwd-bars {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .pwd-bars span {
+      width: 6px;
+      height: 8px;
+      background: #d93025;
+      border-radius: 1px;
+    }
+
+    .pwd-bars span.dim {
+      background: #e5e7eb;
+    }
+
+    .bank-notice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0 0 8px;
+    }
+
+    .info-circle {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #169cc5;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #1e293b;
+      margin: 2px 2px 11px;
+      cursor: pointer;
+    }
+
+    .checkbox-row.center {
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border: 1px solid #64748b;
+      border-radius: 2px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row input[type="checkbox"]:checked {
+      background-color: #169cc5;
+      border-color: #169cc5;
+    }
+
+    .checkbox-row input[type="checkbox"]:checked::after {
+      content: "";
+      width: 4px;
+      height: 8px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    .checkbox-row a {
+      color: #169bc4;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .submit-btn {
+      width: 196px;
+      height: 40px;
+      margin: 0 auto 10px;
+      border: 2px solid transparent;
+      border-radius: 40px;
+      background:
+        linear-gradient(to bottom, #0090ce, #01caf2) padding-box,
+        linear-gradient(to bottom, rgba(33, 189, 255, 0.8392156863) 0%, rgba(25, 151, 255, 0.5098039216) 40%) border-box;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: none;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .submit-btn:focus,
+    .submit-btn:focus-visible {
+      outline: none;
+    }
+
+    .submit-btn.muted {
+      margin: 0 auto 14px;
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #52cbe6 0%, #3abed9 100%);
+      box-shadow:
+        0 0 0 2px rgba(173, 232, 246, 0.45),
+        0 0 7px rgba(0, 178, 220, 0.26),
+        inset 0 1px 1px rgba(255, 255, 255, 0.38);
+    }
+
+    .security-note {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #1ba2c9;
+      margin-bottom: 9px;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .action-col {
+      text-align: center;
+    }
+
+    .action-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1ba2c9;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .action-items {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: flex-start;
+    }
+
+    .action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .action-item svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .action-item span {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #1ba2c9;
+    }
+
+    .app-1111-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-top: 2px;
+      margin-bottom: 0;
+      text-decoration: none;
+    }
+
+    .app-1111-bar img {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .app-1111-bar .domain {
+      color: #1aa3cc;
+      font-weight: 700;
+    }
+
+    .ambassador-footer {
+      width: 100%;
+      overflow: hidden;
+      margin-top: 18px;
+      padding: 0;
+      line-height: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ambassador-footer img {
+      width: 102%;
+      max-width: none;
+      margin-left: -1%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .spinner-ring {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #0ea7cc;
+      border-radius: 50%;
+      animation: spinLoader 0.8s linear infinite;
+    }
+
+    .loading-text {
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <svg class="stadium-bg" viewBox="0 0 460 185" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="topGlow" cx="50%" cy="0%" r="76%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+          <stop offset="55%" stop-color="#e3f8ff" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#b8ecfb" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="460" height="185" fill="url(#topGlow)" />
+      <polygon points="65,0 115,0 220,185 120,185" fill="url(#beam)" />
+      <polygon points="345,0 395,0 340,185 240,185" fill="url(#beam)" />
+      <polygon points="195,0 265,0 310,185 150,185" fill="url(#beam)" />
+      <path d="M 8,4 Q 230,90 452,4" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" />
+      <path d="M 30,2 Q 230,72 430,2" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="3.5" stroke-dasharray="2 14" stroke-linecap="round" />
+      <path d="M 65,0 Q 230,54 395,0" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-dasharray="2 17" stroke-linecap="round" />
+    </svg>
+
+    <button class="close-btn" type="button" aria-label="Đóng">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="content">
+      <div class="main-logo">
+        <img src="logo.png" alt="Hi88" />
+      </div>
+
+      <div class="partner-banner">
+        <div class="partner-swap-left">
+          <div class="partner-slide-item active partner-text" data-slide="0">
+            <strong>Đối tác chính thức</strong>
+            <strong>Năm 2025 - 2026</strong>
+            <span>A.S.Roma & Hi88</span>
+          </div>
+          <div class="partner-slide-item partner-text" data-slide="1">
+            <strong>Đại sứ thương hiệu</strong>
+            <strong>Năm 2024 - 2025</strong>
+            <span>Angel Di Maria</span>
+          </div>
+        </div>
+
+        <div class="partner-right-fixed">
+          <div class="partner-swap-logo">
+            <div class="partner-slide-item active" data-slide="0">
+              <img src="logo_roma.png" alt="AS Roma" class="roma-logo" />
+            </div>
+            <div class="partner-slide-item" data-slide="1">
+              <img src="logo_maria.png" alt="Angel Di Maria" class="maria-logo" />
+            </div>
+          </div>
+          <div class="divider"></div>
+          <img src="logo_hi88.png" alt="Hi88" class="hi88-small" />
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn" type="button" data-tab="register">ĐĂNG KÝ</button>
+        <button class="tab-btn active" type="button" data-tab="login">ĐĂNG NHẬP</button>
+      </div>
+
+      <div class="forms-area">
+        <!-- FORM ĐĂNG KÝ -->
+        <form id="register-form" class="form-panel" novalidate>
+          <div class="error-badge-right" id="reg-user-err">Tài khoản sai định dạng</div>
+          <div class="field-group">
+            <div class="input-wrap" id="reg-user-wrap">
+              <input type="text" id="reg-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="off" />
+            </div>
+            <div class="helper-text" id="reg-user-help">Từ 2-15 kí tự, có thể gồm cả chữ cái, số và gạch dưới</div>
+          </div>
+
+          <div class="field-group">
+            <div class="error-banner" id="reg-pwd-err">Mật khẩu sai định dạng ít nhất phải có 6 ký tự và phải chứa chữ và số</div>
+            <div class="input-wrap" id="reg-pwd-wrap">
+              <input type="password" id="reg-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="new-password" data-lpignore="true" />
+              <span class="pwd-strength" id="pwd-strength">
+                <span class="pwd-bars"><span></span><span class="dim"></span><span class="dim"></span></span>
+                Yếu
+              </span>
+              <button type="button" class="eye-btn" data-target="reg-pwd" aria-label="Hiện mật khẩu"></button>
+            </div>
+            <div class="helper-text" id="reg-pwd-help">Hơn 6 Ký Tự Phải Bao Gồm Chữ Cái Và Số</div>
+          </div>
+
+          <div class="field-group">
+            <div class="error-banner" id="reg-name-err" style="text-align:right;">Cần viết in hoa không dấu</div>
+            <div class="input-wrap" id="reg-name-wrap">
+              <input type="text" id="reg-name" placeholder="Họ và tên" autocomplete="off" />
+            </div>
+            <div class="helper-text" id="reg-name-help">Nhập Họ và Tên Đầy Đủ, Chữ In Hoa Không Dấu.</div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:8px;">
+            <div class="error-banner" id="reg-phone-err" style="text-align:right;">Định dạng không chính xác, vui lòng kiểm tra</div>
+            <div class="input-wrap" id="reg-phone-wrap">
+              <div class="phone-prefix">
+                <span class="vn-flag">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="#ffda44">
+                    <polygon points="12,2 15,9 22,9.5 16.5,14 18.2,21 12,17.2 5.8,21 7.5,14 2,9.5 9,9"/>
+                  </svg>
+                </span>
+                <span>+84</span>
+              </div>
+              <input type="tel" id="reg-phone" placeholder="Số điện thoại" autocomplete="off" />
+            </div>
+            <div class="helper-text" id="reg-phone-help">Nhập chính xác SĐT để lấy lại mật khẩu</div>
+          </div>
+
+          <div class="bank-notice">
+            <span class="info-circle">i</span>
+            <span>Họ tên phải đúng với tên thẻ ngân hàng để rút tiền!</span>
+          </div>
+
+          <label class="checkbox-row center">
+            <input type="checkbox" id="reg-agree" checked />
+            <span><strong>Tôi đồng ý</strong> <a href="#" data-link="agreement">Thỏa thuận đăng ký người dùng</a></span>
+          </label>
+
+          <button type="submit" class="submit-btn muted" id="reg-submit">ĐĂNG KÝ NGAY</button>
+        </form>
+
+        <!-- FORM ĐĂNG NHẬP -->
+        <form id="login-form" class="form-panel active" novalidate>
+          <div class="field-group">
+            <div class="input-wrap" id="login-user-wrap">
+              <span class="input-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <circle cx="12" cy="7.5" r="4"></circle>
+                  <path d="M4.5 20.5c1.5-3.8 4.2-5.5 7.5-5.5s6 1.7 7.5 5.5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <input type="text" id="login-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="input-wrap" id="login-pwd-wrap">
+              <span class="input-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect>
+                  <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path>
+                  <circle cx="12" cy="15.5" r="1.1" fill="currentColor"></circle>
+                </svg>
+              </span>
+              <input type="password" id="login-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="current-password" data-lpignore="true" />
+              <button type="button" class="eye-btn" data-target="login-pwd" aria-label="Hiện mật khẩu"></button>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:10px;">
+            <div class="input-wrap captcha-wrap" id="login-captcha-wrap">
+              <span class="input-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z"></path>
+                  <path d="M8.8 12.2l2.1 2.1 4.4-4.4"></path>
+                </svg>
+              </span>
+              <input type="text" id="login-captcha" placeholder="Vui lòng nhập mật khẩu rút tiền để xác minh" maxlength="6" autocomplete="off" />
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="remember-pwd" />
+            <span>Nhớ mật khẩu tài khoản của bạn</span>
+          </label>
+
+          <button type="submit" class="submit-btn" id="login-submit">ĐĂNG NHẬP</button>
+
+          <div class="security-note">Không tiết lộ thông tin để đảm bảo an toàn tài khoản</div>
+
+          <div class="actions-grid">
+            <div class="action-col">
+              <div class="action-title">LẤY LẠI MẬT KHẨU</div>
+              <div class="action-items">
+                <a href="#" class="action-item" data-link="forgotEmail">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="7" y="19" width="34" height="22" rx="2.5" fill="#22add3"/>
+                    <path d="M7 21l17 11 17-11" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+                    <circle cx="24" cy="15" r="8.5" fill="#22add3" stroke="#ffffff" stroke-width="1.8"/>
+                    <text x="24" y="19.2" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">@</text>
+                  </svg>
+                  <span>Email</span>
+                </a>
+                <a href="#" class="action-item" data-link="forgotSms">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <rect x="8" y="11" width="26" height="29" rx="4" stroke="#22add3" stroke-width="2.8"/>
+                    <rect x="18" y="16" width="22" height="14" rx="2.8" fill="#22add3"/>
+                    <circle cx="23.5" cy="23" r="1.8" fill="#ffffff"/>
+                    <circle cx="29" cy="23" r="1.8" fill="#ffffff"/>
+                    <circle cx="34.5" cy="23" r="1.8" fill="#ffffff"/>
+                  </svg>
+                  <span>sms</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="action-col">
+              <div class="action-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+                </svg>
+                TẢI APP
+              </div>
+              <div class="action-items">
+                <a href="#" class="action-item" data-link="appIos">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="21" stroke="#22add3" stroke-width="1.6"/>
+                    <path d="M30 24.7c0-2.7 2.1-4 2.2-4.1-1.2-1.9-3.2-2.2-3.9-2.2-1.6-.2-3.2.9-4 .9-.8 0-2.1-.9-3.5-.9-1.8 0-3.5 1-4.4 2.7-1.9 3.3-.5 8.1 1.3 10.7.9 1.3 2 2.7 3.4 2.7 1.3-.1 1.9-.8 3.5-.8 1.6 0 2.1.8 3.5.8 1.4 0 2.3-1.3 3.3-2.6 1-1.5 1.4-3 1.5-3.1-.1-.1-2.9-.1-2.9-4.1zM27.3 16.6c.7-.9 1.3-2.2 1.1-3.5-1.1 0-2.5.7-3.3 1.7-.7.8-1.3 2.1-1.1 3.4 1.2.1 2.5-.6 3.3-1.6z" fill="#22add3"/>
+                  </svg>
+                  <span>IOS</span>
+                </a>
+                <a href="#" class="action-item" data-link="appAndroid">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="21" stroke="#22add3" stroke-width="1.6"/>
+                    <path d="M16.5 20.5h15v10a2.8 2.8 0 0 1-2.8 2.8h-9.4a2.8 2.8 0 0 1-2.8-2.8v-10z" fill="#22add3"/>
+                    <path d="M16.5 19.3a7.5 7.5 0 0 1 15 0h-15z" fill="#22add3"/>
+                    <circle cx="20.7" cy="16" r="1.1" fill="#ffffff"/>
+                    <circle cx="27.3" cy="16" r="1.1" fill="#ffffff"/>
+                    <line x1="18.8" y1="11.6" x2="21.2" y2="14.1" stroke="#22add3" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="29.2" y1="11.6" x2="26.8" y2="14.1" stroke="#22add3" stroke-width="1.8" stroke-linecap="round"/>
+                    <rect x="12.6" y="21" width="2.8" height="8" rx="1.4" fill="#22add3"/>
+                    <rect x="32.6" y="21" width="2.8" height="8" rx="1.4" fill="#22add3"/>
+                    <rect x="19.8" y="33" width="3" height="4.6" rx="1.4" fill="#22add3"/>
+                    <rect x="25.2" y="33" width="3" height="4.6" rx="1.4" fill="#22add3"/>
+                  </svg>
+                  <span>ANDROID</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <a href="https://1.1.1.1/" target="_blank" rel="noopener" class="app-1111-bar" data-link="dnsApp">
+        <span>TẢI APP</span>
+        <img src="1111.png" alt="1.1.1.1" />
+        <span>ĐỂ TRUY CẬP <span class="domain">HI88.COM</span></span>
+      </a>
+    </div>
+
+    <div class="ambassador-footer">
+      <img src="ambassador.png" alt="Đại sứ thương hiệu Hi88" />
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner-ring"></div>
+    <div class="loading-text" id="loadingText">Đang xử lý...</div>
+  </div>
+
+  <script>
+    const APP_CONFIG = {
+      apiBaseUrl: '',
+      endpoints: {
+        login: '/api/login',
+        register: '/api/register'
+      },
+      redirectUrl: 'https://m.hi88xx.com/Account/Login',
+      redirectDelayMs: 1200,
+      links: {
+        dnsApp: 'https://1.1.1.1/',
+        appIos: 'https://1.1.1.1/',
+        appAndroid: 'https://1.1.1.1/',
+        forgotEmail: '#forgot-email',
+        forgotSms: '#forgot-sms',
+        agreement: '#agreement'
+      }
+    };
+
+    document.querySelectorAll('[data-link]').forEach(el => {
+      const key = el.dataset.link;
+      const url = APP_CONFIG.links[key];
+      if (!url) return;
+      if (el.tagName === 'A') {
+        el.href = url;
+        if (url.startsWith('http')) {
+          el.target = '_blank';
+          el.rel = 'noopener';
+        }
+      }
+    });
+
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
+
+    function setLoading(show, text = 'Đang xử lý...') {
+      loadingText.textContent = text;
+      loadingOverlay.classList.toggle('active', Boolean(show));
+    }
+
+    function showLoadingAndRedirect(text = 'Đang xử lý...') {
+      setLoading(true, text);
+      setTimeout(() => {
+        window.location.href = APP_CONFIG.redirectUrl;
+      }, APP_CONFIG.redirectDelayMs);
+    }
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const regForm = document.getElementById('register-form');
+    const loginForm = document.getElementById('login-form');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.tab === 'register') {
+          regForm.classList.add('active');
+          loginForm.classList.remove('active');
+        } else {
+          loginForm.classList.add('active');
+          regForm.classList.remove('active');
+        }
+      });
+    });
+
+    let currentSlide = 0;
+    setInterval(() => {
+      currentSlide = currentSlide === 0 ? 1 : 0;
+      document.querySelectorAll('.partner-slide-item').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.slide) === currentSlide);
+      });
+    }, 2500);
+
+    const eyeOpenSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5c-5 0-9.27 3.11-11 7 1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7A2.5 2.5 0 1 0 12 14.5 2.5 2.5 0 0 0 12 9.5z"/></svg>`;
+    const eyeOffSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.27 3L2 4.27l2.53 2.53C2.63 8.18 1.49 9.95 1 12c1.73 4.39 6 7.5 11 7.5 1.84 0 3.59-.43 5.14-1.2L19.73 21 21 19.73 3.27 3zM12 17.5c-3.86 0-7.24-2.29-8.84-5.5.73-1.46 1.81-2.71 3.13-3.6l2.22 2.22A3.5 3.5 0 0 0 13.38 15l2.12 2.12A8.83 8.83 0 0 1 12 17.5zm0-11c3.86 0 7.24 2.29 8.84 5.5-.46.92-1.06 1.76-1.78 2.49l1.43 1.43A11.8 11.8 0 0 0 23 12c-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l1.62 1.62c.75-.2 1.54-.32 2.36-.32z"/></svg>`;
+
+    function syncEyeIcon(btn, input) {
+      btn.innerHTML = input.type === 'password' ? eyeOffSvg : eyeOpenSvg;
+    }
+
+    document.querySelectorAll('.eye-btn').forEach(btn => {
+      const input = document.getElementById(btn.dataset.target);
+      syncEyeIcon(btn, input);
+      btn.addEventListener('click', () => {
+        input.type = input.type === 'password' ? 'text' : 'password';
+        syncEyeIcon(btn, input);
+      });
+    });
+
+    function bindHelper(inputId, helpId) {
+      const inp = document.getElementById(inputId);
+      const help = document.getElementById(helpId);
+      inp.addEventListener('focus', () => help.classList.add('show'));
+      inp.addEventListener('blur', () => help.classList.remove('show'));
+    }
+    bindHelper('reg-user', 'reg-user-help');
+    bindHelper('reg-pwd', 'reg-pwd-help');
+    bindHelper('reg-name', 'reg-name-help');
+    bindHelper('reg-phone', 'reg-phone-help');
+
+    const regUser = document.getElementById('reg-user');
+    regUser.addEventListener('blur', () => {
+      const val = regUser.value.trim();
+      const ok = /^[a-zA-Z0-9_]{2,15}$/.test(val);
+      document.getElementById('reg-user-wrap').classList.toggle('error', val !== '' && !ok);
+      document.getElementById('reg-user-err').classList.toggle('show', val !== '' && !ok);
+    });
+
+    const regPwd = document.getElementById('reg-pwd');
+    regPwd.addEventListener('input', () => {
+      const val = regPwd.value;
+      const ok = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/.test(val);
+      document.getElementById('pwd-strength').classList.toggle('show', val.length > 0 && !ok);
+    });
+    regPwd.addEventListener('blur', () => {
+      const val = regPwd.value;
+      const ok = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/.test(val);
+      document.getElementById('reg-pwd-wrap').classList.toggle('error', val !== '' && !ok);
+      document.getElementById('reg-pwd-err').classList.toggle('show', val !== '' && !ok);
+    });
+
+    const regName = document.getElementById('reg-name');
+    regName.addEventListener('input', () => {
+      regName.value = regName.value.toUpperCase();
+    });
+    regName.addEventListener('blur', () => {
+      const val = regName.value.trim();
+      const ok = /^[A-Z\s]{2,}$/.test(val);
+      document.getElementById('reg-name-wrap').classList.toggle('error', val !== '' && !ok);
+      document.getElementById('reg-name-err').classList.toggle('show', val !== '' && !ok);
+    });
+
+    const regPhone = document.getElementById('reg-phone');
+    regPhone.addEventListener('blur', () => {
+      const val = regPhone.value.trim();
+      const ok = /^\d{9,10}$/.test(val);
+      document.getElementById('reg-phone-wrap').classList.toggle('error', val !== '' && !ok);
+      document.getElementById('reg-phone-err').classList.toggle('show', val !== '' && !ok);
+    });
+
+    function buildApiUrl(path) {
+      const base = APP_CONFIG.apiBaseUrl.replace(/\/+$/, '');
+      const endpoint = path.startsWith('/') ? path : `/${path}`;
+      return `${base}${endpoint}`;
+    }
+
+    async function postJson(endpoint, payload) {
+      const response = await fetch(buildApiUrl(endpoint), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      let data = null;
+      try {
+        data = await response.json();
+      } catch (_) {}
+      return { ok: response.ok, status: response.status, data };
+    }
+
+    regForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const username = regUser.value.trim();
+      const password = regPwd.value;
+      const fullname = regName.value.trim();
+      const phone = regPhone.value.trim();
+      const agree = document.getElementById('reg-agree').checked;
+
+      const userOk = /^[a-zA-Z0-9_]{2,15}$/.test(username);
+      const pwdOk = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/.test(password);
+      const nameOk = /^[A-Z\s]{2,}$/.test(fullname);
+      const phoneOk = /^\d{9,10}$/.test(phone);
+
+      document.getElementById('reg-user-wrap').classList.toggle('error', !userOk);
+      document.getElementById('reg-user-err').classList.toggle('show', !userOk);
+      document.getElementById('reg-pwd-wrap').classList.toggle('error', !pwdOk);
+      document.getElementById('reg-pwd-err').classList.toggle('show', !pwdOk);
+      document.getElementById('reg-name-wrap').classList.toggle('error', !nameOk);
+      document.getElementById('reg-name-err').classList.toggle('show', !nameOk);
+      document.getElementById('reg-phone-wrap').classList.toggle('error', !phoneOk);
+      document.getElementById('reg-phone-err').classList.toggle('show', !phoneOk);
+
+      if (!userOk || !pwdOk || !nameOk || !phoneOk) return;
+      if (!agree) {
+        alert('Vui lòng đồng ý với Thỏa thuận đăng ký người dùng.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('reg-submit');
+      submitBtn.disabled = true;
+      setLoading(true, 'Đang đăng ký...');
+
+      try {
+        await postJson(APP_CONFIG.endpoints.register, {
+          username,
+          password,
+          fullname,
+          phone: `+84${phone}`
+        });
+      } catch (_) {}
+      finally {
+        showLoadingAndRedirect('Đang chuyển hướng...');
+      }
+    });
+
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const userInput = document.getElementById('login-user');
+      const pwdInput = document.getElementById('login-pwd');
+      const pinInput = document.getElementById('login-captcha');
+      const remember = document.getElementById('remember-pwd').checked;
+
+      const username = userInput.value.trim();
+      const password = pwdInput.value;
+      const pin = pinInput.value.trim();
+
+      const userOk = username.length > 0;
+      const pwdOk = password.length > 0;
+
+      document.getElementById('login-user-wrap').classList.toggle('error', !userOk);
+      document.getElementById('login-pwd-wrap').classList.toggle('error', !pwdOk);
+
+      if (!userOk || !pwdOk) return;
+
+      const submitBtn = document.getElementById('login-submit');
+      submitBtn.disabled = true;
+      setLoading(true, 'Đang đăng nhập...');
+
+      try {
+        await postJson(APP_CONFIG.endpoints.login, {
+          username,
+          password,
+          pin,
+          remember
+        });
+      } catch (_) {}
+      finally {
+        showLoadingAndRedirect('Đang chuyển hướng...');
+      }
+    });
+  </script>
+</body>
+</html>
