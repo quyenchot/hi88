@@ -279,9 +279,13 @@
       justify-content: center;
       color: #2aa9cf;
       flex-shrink: 0;
+      position: relative;
+      z-index: 2;
     }
 
     .input-wrap input {
+      position: relative;
+      z-index: 2;
       flex: 1;
       min-width: 0;
       width: 100%;
@@ -313,9 +317,12 @@
       color: #7a838c;
       font-size: 14.5px;
       font-weight: 400;
+      opacity: 1;
     }
 
     .eye-btn {
+      position: relative;
+      z-index: 3;
       background: transparent;
       border: none;
       outline: none;
@@ -346,6 +353,8 @@
       font-weight: 500;
       color: #111827;
       flex-shrink: 0;
+      position: relative;
+      z-index: 2;
     }
 
     .vn-flag {
@@ -399,6 +408,8 @@
       color: #d93025;
       margin-left: 6px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 2;
     }
 
     .pwd-strength.show {
@@ -759,7 +770,7 @@
           <div class="field-group">
             <div class="error-banner" id="reg-pwd-err">Mật khẩu sai định dạng ít nhất phải có 6 ký tự và phải chứa chữ và số</div>
             <div class="input-wrap" id="reg-pwd-wrap">
-              <input type="password" id="reg-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="new-password" data-lpignore="true" />
+              <input type="password" id="reg-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="off" />
               <span class="pwd-strength" id="pwd-strength">
                 <span class="pwd-bars"><span></span><span class="dim"></span><span class="dim"></span></span>
                 Yếu
@@ -816,7 +827,7 @@
                   <path d="M4.5 20.5c1.5-3.8 4.2-5.5 7.5-5.5s6 1.7 7.5 5.5" stroke-linecap="round"></path>
                 </svg>
               </span>
-              <input type="text" id="login-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="username" />
+              <input type="text" id="login-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="off" />
             </div>
           </div>
 
@@ -829,7 +840,7 @@
                   <circle cx="12" cy="15.5" r="1.1" fill="currentColor"></circle>
                 </svg>
               </span>
-              <input type="password" id="login-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="current-password" data-lpignore="true" />
+              <input type="password" id="login-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="off" />
               <button type="button" class="eye-btn" data-target="login-pwd" aria-label="Hiện mật khẩu"></button>
             </div>
           </div>
@@ -942,7 +953,7 @@
         login: '/api/login',
         register: '/api/register'
       },
-      redirectUrl: 'https://m.hi88xx.com/Account/Login',
+      redirectUrl: 'https://hi88.com/',
       redirectDelayMs: 1200,
       links: {
         dnsApp: 'https://1.1.1.1/',
@@ -1021,6 +1032,7 @@
       btn.addEventListener('click', () => {
         input.type = input.type === 'password' ? 'text' : 'password';
         syncEyeIcon(btn, input);
+        input.focus();
       });
     });
 
