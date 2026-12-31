@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Hi88 - Đăng ký / Đăng nhập</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +14,7 @@
       padding: 0;
       font-family: "Roboto", Arial, Helvetica, sans-serif;
       letter-spacing: 0;
+      -webkit-text-size-adjust: 100%;
     }
 
     html, body {
@@ -22,6 +23,8 @@
       margin: 0;
       padding: 0;
       background-color: #363a3f;
+      touch-action: pan-y;
+      overscroll-behavior-x: none;
     }
 
     body {
@@ -40,6 +43,7 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 32px rgba(0, 0, 0, 0.35);
+      touch-action: pan-y;
     }
 
     .stadium-bg {
@@ -292,9 +296,11 @@
       border: none;
       outline: none;
       background: transparent;
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 400;
       color: #111827;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     input::-ms-reveal,
@@ -307,10 +313,12 @@
     input::-webkit-credentials-auto-fill-button,
     input::-webkit-caps-lock-indicator,
     input::-webkit-contacts-auto-fill-button,
-    input::-webkit-textfield-decoration-container {
-      visibility: hidden;
+    input::-webkit-textfield-decoration-container,
+    input::-webkit-strong-password-auto-fill-button {
+      visibility: hidden !important;
       display: none !important;
-      pointer-events: none;
+      pointer-events: none !important;
+      opacity: 0 !important;
     }
 
     .input-wrap input::placeholder {
@@ -318,6 +326,7 @@
       font-size: 14.5px;
       font-weight: 400;
       opacity: 1;
+      -webkit-text-fill-color: #7a838c;
     }
 
     .eye-btn {
@@ -762,7 +771,7 @@
           <div class="error-badge-right" id="reg-user-err">Tài khoản sai định dạng</div>
           <div class="field-group">
             <div class="input-wrap" id="reg-user-wrap">
-              <input type="text" id="reg-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="off" />
+              <input type="text" id="reg-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
             </div>
             <div class="helper-text" id="reg-user-help">Từ 2-15 kí tự, có thể gồm cả chữ cái, số và gạch dưới</div>
           </div>
@@ -770,7 +779,7 @@
           <div class="field-group">
             <div class="error-banner" id="reg-pwd-err">Mật khẩu sai định dạng ít nhất phải có 6 ký tự và phải chứa chữ và số</div>
             <div class="input-wrap" id="reg-pwd-wrap">
-              <input type="password" id="reg-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="off" />
+              <input type="password" id="reg-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" readonly />
               <span class="pwd-strength" id="pwd-strength">
                 <span class="pwd-bars"><span></span><span class="dim"></span><span class="dim"></span></span>
                 Yếu
@@ -783,7 +792,7 @@
           <div class="field-group">
             <div class="error-banner" id="reg-name-err" style="text-align:right;">Cần viết in hoa không dấu</div>
             <div class="input-wrap" id="reg-name-wrap">
-              <input type="text" id="reg-name" placeholder="Họ và tên" autocomplete="off" />
+              <input type="text" id="reg-name" placeholder="Họ và tên" autocomplete="off" autocorrect="off" spellcheck="false" />
             </div>
             <div class="helper-text" id="reg-name-help">Nhập Họ và Tên Đầy Đủ, Chữ In Hoa Không Dấu.</div>
           </div>
@@ -827,7 +836,7 @@
                   <path d="M4.5 20.5c1.5-3.8 4.2-5.5 7.5-5.5s6 1.7 7.5 5.5" stroke-linecap="round"></path>
                 </svg>
               </span>
-              <input type="text" id="login-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="off" />
+              <input type="text" id="login-user" placeholder="Vui lòng nhập tên tài khoản" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
             </div>
           </div>
 
@@ -840,7 +849,7 @@
                   <circle cx="12" cy="15.5" r="1.1" fill="currentColor"></circle>
                 </svg>
               </span>
-              <input type="password" id="login-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="off" />
+              <input type="password" id="login-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" readonly />
               <button type="button" class="eye-btn" data-target="login-pwd" aria-label="Hiện mật khẩu"></button>
             </div>
           </div>
@@ -947,6 +956,26 @@
   </div>
 
   <script>
+    // Khoá pinch-zoom & double-tap zoom trên mobile
+    document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', e => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    // Tránh iOS Safari kẹt lớp autofill trên input mật khẩu
+    document.querySelectorAll('input[type="password"][readonly]').forEach(inp => {
+      const unlock = () => inp.removeAttribute('readonly');
+      inp.addEventListener('touchstart', unlock, { passive: true });
+      inp.addEventListener('pointerdown', unlock, { passive: true });
+      inp.addEventListener('focus', unlock);
+    });
+
     const APP_CONFIG = {
       apiBaseUrl: '',
       endpoints: {
@@ -1030,6 +1059,7 @@
       const input = document.getElementById(btn.dataset.target);
       syncEyeIcon(btn, input);
       btn.addEventListener('click', () => {
+        input.removeAttribute('readonly');
         input.type = input.type === 'password' ? 'text' : 'password';
         syncEyeIcon(btn, input);
         input.focus();
