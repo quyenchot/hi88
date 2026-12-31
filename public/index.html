@@ -779,7 +779,7 @@
           <div class="field-group">
             <div class="error-banner" id="reg-pwd-err">Mật khẩu sai định dạng ít nhất phải có 6 ký tự và phải chứa chữ và số</div>
             <div class="input-wrap" id="reg-pwd-wrap">
-              <input type="password" id="reg-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" readonly />
+              <input type="password" id="reg-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" />
               <span class="pwd-strength" id="pwd-strength">
                 <span class="pwd-bars"><span></span><span class="dim"></span><span class="dim"></span></span>
                 Yếu
@@ -849,7 +849,7 @@
                   <circle cx="12" cy="15.5" r="1.1" fill="currentColor"></circle>
                 </svg>
               </span>
-              <input type="password" id="login-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" readonly />
+              <input type="password" id="login-pwd" placeholder="Vui lòng nhập mật khẩu" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" />
               <button type="button" class="eye-btn" data-target="login-pwd" aria-label="Hiện mật khẩu"></button>
             </div>
           </div>
@@ -968,14 +968,6 @@
       lastTouchEnd = now;
     }, { passive: false });
 
-    // Tránh iOS Safari kẹt lớp autofill trên input mật khẩu
-    document.querySelectorAll('input[type="password"][readonly]').forEach(inp => {
-      const unlock = () => inp.removeAttribute('readonly');
-      inp.addEventListener('touchstart', unlock, { passive: true });
-      inp.addEventListener('pointerdown', unlock, { passive: true });
-      inp.addEventListener('focus', unlock);
-    });
-
     const APP_CONFIG = {
       apiBaseUrl: '',
       endpoints: {
@@ -1059,7 +1051,6 @@
       const input = document.getElementById(btn.dataset.target);
       syncEyeIcon(btn, input);
       btn.addEventListener('click', () => {
-        input.removeAttribute('readonly');
         input.type = input.type === 'password' ? 'text' : 'password';
         syncEyeIcon(btn, input);
         input.focus();
